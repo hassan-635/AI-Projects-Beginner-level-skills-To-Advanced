@@ -6,6 +6,7 @@ def add_bias(X:np.ndarray) -> np.ndarray:
     return X
 
 def fit_model(X:np.ndarray, y:np.ndarray) -> np.ndarray:
+    add_bias(X)
     A = (X.T)@X
     B = (X.T)@y
     theta = np.linalg.inv(A)@B
