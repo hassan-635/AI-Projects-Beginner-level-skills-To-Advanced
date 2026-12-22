@@ -6,14 +6,15 @@ def add_bias(X:np.ndarray) -> np.ndarray:
     return X
 
 def fit_model(X:np.ndarray, y:np.ndarray) -> np.ndarray:
-    add_bias(X)
-    A = (X.T)@X
-    B = (X.T)@y
+    X_biased = add_bias(X)
+    A = (X_biased.T)@X_biased
+    B = (X_biased.T)@y
     theta = np.linalg.inv(A)@B
     return theta
 
 def predict(X:np.ndarray, theta:np.ndarray) -> np.ndarray:
-    pred = X@theta
+    X_biased = add_bias(X)
+    pred = X_biased@theta
     return pred
 
 
